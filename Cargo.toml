@@ -1,0 +1,32 @@
+[package]
+name = "zendesk"
+version = "0.1.0"
+edition = "2024"
+
+# The library crate stays `zendesk` (tests `use zendesk::…`); the shipped
+# binary is named `zendesk-cli` to avoid confusion with the lib.
+[[bin]]
+name = "zendesk-cli"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22.1"
+clap = { version = "4.6.1", features = ["derive"] }
+dirs = "6.0.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+thiserror = "2.0.18"
+toml = "1.1.2"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+
+[dev-dependencies]
+base64 = "0.22.1"
+httpmock = "0.8.3"
+
+# Lean, fully-static release binary (RQ-004).
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

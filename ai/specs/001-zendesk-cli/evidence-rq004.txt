@@ -1,0 +1,23 @@
+# RQ-004 evidence — fully static musl binary
+# Generated: 2026-05-22T18:55:18Z
+
+## toolchain
+rustc 1.93.1 (01f6ddf75 2026-02-11)
+cargo 1.93.1 (083ac5135 2025-12-15)
+
+## build command
+cargo build --release --target x86_64-unknown-linux-musl
+
+## binary path + size
+2159344 bytes (2,1M)  target/x86_64-unknown-linux-musl/release/zendesk-cli
+
+## file
+target/x86_64-unknown-linux-musl/release/zendesk-cli: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=66ed0cd9123443b670648ce590375b7969526c9c, stripped
+# Note: "static-pie linked" = fully static position-independent executable
+# (no dynamic interpreter, no shared-library deps); ldd below confirms.
+
+## ldd (expect: statically linked / not a dynamic executable)
+	statically linked
+
+## cargo tree -e normal | grep -iE 'openssl|native-tls' (expect: empty)
+(none found)
